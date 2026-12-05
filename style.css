@@ -1,88 +1,149 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
-    font-family: 'Open Sans', sans-serif;
-    background-color: blueviolet;
+    padding: 1rem;
+    font-family: "Open Sans", sans-serif;
     font-size: 100%;
-    background-image: url"('images/background.gif')" no-repeat center center fixed;
-    -webkit-background-size: cover;
-  -moz-background-size: cover;
-  -o-background-size: cover;
-  background-size: cover;
-  }
+    background: linear-gradient(135deg, #4b6cb7, #182848);
+    background-size: cover;
+    transition: background 0.4s ease;
+}
+
+body.weather-clear {
+    background: linear-gradient(135deg, #56ccf2, #2f80ed);
+}
+
+body.weather-clouds,
+body.weather-mist {
+    background: linear-gradient(135deg, #757f9a, #d7dde8);
+}
+
+body.weather-rain,
+body.weather-storm {
+    background: linear-gradient(135deg, #232526, #414345);
+}
+
+body.weather-snow {
+    background: linear-gradient(135deg, #83a4d4, #b6fbff);
+}
 
 .card {
-    background: rgba( 0, 0, 0, 0.30 );
-    box-shadow: 0 8px 32px 0 rgba( 31, 38, 135, 0.37 );
-    backdrop-filter: blur( 11.5px );
-    -webkit-backdrop-filter: blur( 11.5px );
-    border-radius: 10px;
-    border: 1px solid rgba( 255, 255, 255, 0.18 );
-    color: white;
-    padding: 2em;
-    border-radius: 30px;
     width: 100%;
     max-width: 420px;
     margin: 1em;
+    padding: 2em;
     overflow: hidden;
-  }
-  .search {
+    color: white;
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(11.5px);
+    -webkit-backdrop-filter: blur(11.5px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 30px;
+}
+
+.search {
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  
-  input.search-bar {
-    border: none;
-    outline: none;
-    padding: 0.4em 1em;
-    border-radius: 24px;
-    background: rgba( 0, 0, 0, 0.30 );
-    color: white;
-    font-family: inherit;
-    font-size: 150%;
-    width: calc(100% - 100px);
-  }
-  
-.custom-button {
-    margin: 0.5em;
-  border-radius: 50%;
-  border: none;
-  height: 44px;
-  width: 44px;
-  background-color: #007bff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  outline: none;
-  color: white;
-  cursor: pointer;
-  transition: 0.2s ease-in-out;
-  }
-  .custom-button:hover {  
-    background-color: #0056b3;
-  }
-  .custom-button:active {
-    background-color: #003f80;
-  }
-
-  .matter{
-    text-align: center;
-  }
-
-h1.temp {
-  margin: 0;
-  margin-bottom: 0.4em;
+    gap: 0.5rem;
 }
 
+input.search-bar {
+    width: calc(100% - 60px);
+    min-width: 0;
+    padding: 0.6em 1em;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    outline: none;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font: inherit;
+    font-size: 1.1rem;
+}
+
+input.search-bar::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+input.search-bar:focus-visible,
+.custom-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.custom-button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #007bff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.custom-button:hover {
+    background: #0056b3;
+}
+
+.custom-button:active {
+    background: #003f80;
+}
+
+.custom-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.matter {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.matter h2 {
+    overflow-wrap: anywhere;
+}
+
+#temp {
+    margin: 0 0 0.4em;
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
+}
 
 .weather {
-  text-transform: capitalize;
-  margin-left: 8px;
+    text-transform: capitalize;
 }
 
-.js-tilt-glare {
-  border-radius: 10px;
+.error {
+    min-height: 1.25rem;
+    margin: 0.75rem 0 0;
+    color: #ffe0e0;
+    text-align: center;
 }
 
+@media (max-width: 480px) {
+    .card {
+        padding: 1.5rem;
+    }
+
+    input.search-bar {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
+}
